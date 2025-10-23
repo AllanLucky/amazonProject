@@ -1,52 +1,70 @@
+/* ===============================
+   Order Tracking Page Styles
+   =============================== */
+
 .main {
   max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+  margin: 100px auto;
+  padding: 0 30px;
+  margin-top: 150px;
 }
 
+/* Back Link */
 .back-to-orders-link {
   display: inline-block;
   margin-bottom: 30px;
+  color: #007185;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  font-size: 30px;
 }
 
+.back-to-orders-link:hover {
+  color: #c7511f;
+  text-decoration: underline;
+}
+
+/* Delivery Information */
 .delivery-date {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
+  color: #232f3e;
   margin-bottom: 10px;
 }
 
 .product-info {
-  margin-bottom: 3px;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 8px;
 }
 
+/* Product Image */
 .product-image {
-  max-width: 150px;
-  max-height: 150px;
-  margin-top: 25px;
-  margin-bottom: 50px;
+  max-width: 160px;
+  max-height: 160px;
+  margin: 25px 0 50px;
+  display: block;
+  object-fit: contain;
 }
 
+/* Progress Section */
 .progress-labels-container {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  align-items: center;
+  font-size: 28px;
   font-weight: 500;
-  margin-bottom: 15px;
+  color: #555;
+  margin-bottom: 20px;
 }
 
 .current-status {
-  color: rgb(6, 125, 98);
+  color: #067d62;
+  font-weight: 600;
 }
 
+/* Responsive adjustments for smaller screens */
 @media (max-width: 575px) {
   .progress-labels-container {
     font-size: 16px;
@@ -56,7 +74,8 @@
 @media (max-width: 450px) {
   .progress-labels-container {
     flex-direction: column;
-    margin-bottom: 5px;
+    align-items: flex-start;
+    gap: 5px;
   }
 
   .progress-label {
@@ -64,18 +83,23 @@
   }
 }
 
+/* Progress Bar */
 .progress-bar-container {
-  height: 25px;
+  position: relative;
+  height: 22px;
   width: 100%;
-
-  border: 1px solid rgb(200, 200, 200);
+  background-color: #f1f3f3;
   border-radius: 50px;
   overflow: hidden;
+  border: 1px solid #d5d9d9;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .progress-bar {
   height: 100%;
-  background-color: green;
+  background: linear-gradient(90deg, #059669, #10b981);
   border-radius: 50px;
   width: 50%;
+  /* Default — can be updated dynamically via JS */
+  transition: width 0.4s ease-in-out;
 }
