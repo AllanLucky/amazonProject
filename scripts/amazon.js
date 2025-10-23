@@ -1,5 +1,7 @@
-import { cart } from "../data/cart.js";
+import { cart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
+
+
 let productsHTML = '';
 products.forEach((product) => {
   productsHTML += `
@@ -50,39 +52,21 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-// --------------------
-// 🛒 Handle Add to Cart
-// --------------------
+function updateCartQuantity() {
+  // Update cart badge
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  return cartQuantity; // <-- return the total quantity
+}
+
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
-
-    // Show "Added to Cart" message
-    const productContainer = button.closest('.product-container');
-    const addedMessage = productContainer.querySelector('.js-added-message');
-    addedMessage.style.display = 'flex';
-    setTimeout(() => addedMessage.style.display = 'none', 2000);
-
-    // Update cart logic
-    let matchingItem = cart.find(item => item.productId === productId);
-
-    if (matchingItem) {
-      matchingItem.quantity += 1;
-    } else {
-      cart.push({
-        productId: productId,
-        quantity: 1
-      });
-    }
-
-    // Update cart badge
-    let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-
+    addToCart(productId);
+    const cartQuantity = updateCartQuantity(); // <-- get the returned value
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
     console.log(cart);
   });
 });
