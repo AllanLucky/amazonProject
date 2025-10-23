@@ -113,14 +113,40 @@
   color: #555;
 }
 
-.product-quantity .link-primary {
-  margin-left: 4px;
-  color: #007185;
-  text-decoration: none;
+/* Quantity Buttons */
+.product-quantity button {
+  margin-left: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 20px;
 }
 
-.product-quantity .link-primary:hover {
-  text-decoration: underline;
+/* Update button style */
+.update-quantity-link {
+  background-color: #007185;
+  color: #fff;
+  margin-right: 8px;
+}
+
+.update-quantity-link:hover {
+  background-color: #005f63;
+  transform: translateY(-1px);
+}
+
+/* Delete button style (Danger) */
+.delete-quantity-link {
+  background-color: #d93025;
+  color: #fff;
+}
+
+.delete-quantity-link:hover {
+  background-color: #a52714;
+  transform: translateY(-1px);
 }
 
 /* Delivery Options */
