@@ -1,39 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amazon Project</title>
 
-  <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Load a font called Roboto from Google Fonts. -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Here are the CSS files for this page. -->
+  <!-- CSS Files -->
   <link rel="stylesheet" href="styles/shared/general.css">
   <link rel="stylesheet" href="styles/shared/amazon-header.css">
   <link rel="stylesheet" href="styles/pages/amazon.css">
+  <link rel="stylesheet" href="styles/shared/footer.css">
 </head>
 
 <body>
-  <div class="amazon-header">
+  <!-- ====== HEADER ====== -->
+  <header class="amazon-header">
     <div class="amazon-header-left-section">
       <a href="amazon.html" class="header-link">
-        <img class="amazon-logo" src="images/amazon-logo-white.png">
-        <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png">
+        <img class="amazon-logo" src="images/amazon-logo-white.png" alt="Amazon Logo">
+        <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png" alt="Amazon Mobile Logo">
       </a>
     </div>
 
     <div class="amazon-header-middle-section">
-      <input class="search-bar" type="text" placeholder="Search">
-
+      <input class="search-bar" type="text" placeholder="Search products..." />
       <button type="button" class="search-button">
-        <img class="search-icon" src="images/icons/search-icon.png">
+        <img class="search-icon" src="images/icons/search-icon.png" alt="Search Icon" />
       </button>
     </div>
 
@@ -44,17 +42,59 @@
       </a>
 
       <a class="cart-link header-link" href="checkout.html">
-        <img class="cart-icon" src="images/icons/cart-icon.png">
+        <img class="cart-icon" src="images/icons/cart-icon.png" alt="Cart Icon">
         <div class="cart-quantity">3</div>
         <div class="cart-text">Cart</div>
       </a>
     </div>
-  </div>
+  </header>
 
-  <div class="main">
-    <div class="products-grid js-products-grid">
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main">
+    <div class="products-grid js-products-grid"></div>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="amazon-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Get to Know Us</h3>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+        <a href="#">Amazon Science</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Connect with Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Make Money with Us</h3>
+        <a href="#">Sell on Amazon</a>
+        <a href="#">Become an Affiliate</a>
+        <a href="#">Advertise Your Products</a>
+        <a href="#">Self-Publish with Us</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Let Us Help You</h3>
+        <a href="#">COVID-19 and Amazon</a>
+        <a href="#">Your Account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">Help</a>
+      </div>
     </div>
-  </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Amazon Clone Project | Created by Lucky Tsori</p>
+    </div>
+  </footer>
+
+  <!-- ====== SCRIPTS ====== -->
   <script src="data/products.js"></script>
   <script src="scripts/amazon.js"></script>
 </body>
