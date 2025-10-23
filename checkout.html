@@ -1,235 +1,199 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Checkout</title>
+<html lang="en">
 
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout | Amazon Clone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Load a font called Roboto from Google Fonts. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Favicon -->
+  <link rel="icon" href="images/amazon-mobile-logo.png" type="image/png" />
 
-    <!-- Here are the CSS files for this page. -->
-    <link rel="stylesheet" href="styles/shared/general.css">
-    <link rel="stylesheet" href="styles/pages/checkout/checkout-header.css">
-    <link rel="stylesheet" href="styles/pages/checkout/checkout.css">
-  </head>
-  <body>
-    <div class="checkout-header">
-      <div class="header-content">
-        <div class="checkout-header-left-section">
-          <a href="amazon.html">
-            <img class="amazon-logo" src="images/amazon-logo.png">
-            <img class="amazon-mobile-logo" src="images/amazon-mobile-logo.png">
-          </a>
-        </div>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-        <div class="checkout-header-middle-section">
-          Checkout (<a class="return-to-home-link"
-            href="amazon.html">3 items</a>)
-        </div>
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/shared/general.css" />
+  <link rel="stylesheet" href="styles/pages/checkout/checkout-header.css" />
+  <link rel="stylesheet" href="styles/pages/checkout/checkout.css" />
+  <link rel="stylesheet" href="styles/shared/footer.css" />
+</head>
 
-        <div class="checkout-header-right-section">
-          <img src="images/icons/checkout-lock-icon.png">
-        </div>
+<body>
+  <!-- Header -->
+  <header class="checkout-header">
+    <div class="header-content">
+      <div class="checkout-header-left-section">
+        <a href="amazon.html" aria-label="Go to homepage">
+          <img class="amazon-logo" src="images/amazon-logo.png" alt="Amazon logo" />
+          <img class="amazon-mobile-logo" src="images/amazon-mobile-logo.png" alt="Amazon mobile logo" />
+        </a>
+      </div>
+
+      <div class="checkout-header-middle-section">
+        Checkout (<a class="return-to-home-link" href="amazon.html">3 items</a>)
+      </div>
+
+      <div class="checkout-header-right-section">
+        <img src="images/icons/checkout-lock-icon.png" alt="Secure checkout icon" />
       </div>
     </div>
+  </header>
 
-    <div class="main">
-      <div class="page-title">Review your order</div>
+  <!-- Main -->
+  <main class="main">
+    <h1 class="page-title">Review your order</h1>
 
-      <div class="checkout-grid">
-        <div class="order-summary">
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Tuesday, June 21
-            </div>
+    <div class="checkout-grid">
+      <!-- Order Summary -->
+      <section class="order-summary">
+        <!-- Item 1 -->
+        <div class="cart-item-container">
+          <p class="delivery-date">Delivery date: Tuesday, June 21</p>
 
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/athletic-cotton-socks-6-pairs.jpg">
+          <div class="cart-item-details-grid">
+            <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg"
+              alt="Black and Gray Athletic Cotton Socks - 6 Pairs" />
 
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Black and Gray Athletic Cotton Socks - 6 Pairs
-                </div>
-                <div class="product-price">
-                  $10.90
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">2</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
-              </div>
+            <div class="cart-item-details">
+              <h2 class="product-name">
+                Black and Gray Athletic Cotton Socks - 6 Pairs
+              </h2>
+              <p class="product-price">$10.90</p>
 
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-1">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
+              <div class="product-quantity">
+                <span>Quantity: <span class="quantity-label">2</span></span>
+                <button class="update-quantity-link link-primary">Update</button>
+                <button class="delete-quantity-link link-primary">Delete</button>
               </div>
             </div>
-          </div>
 
-          <div class="cart-item-container">
-            <div class="delivery-date">
-              Delivery date: Wednesday, June 15
-            </div>
+            <div class="delivery-options">
+              <p class="delivery-options-title">Choose a delivery option:</p>
 
-            <div class="cart-item-details-grid">
-              <img class="product-image"
-                src="images/products/intermediate-composite-basketball.jpg">
+              <label class="delivery-option">
+                <input type="radio" checked class="delivery-option-input" name="delivery-option-1" />
+                <div>
+                  <p class="delivery-option-date">Tuesday, June 21</p>
+                  <p class="delivery-option-price">FREE Shipping</p>
+                </div>
+              </label>
 
-              <div class="cart-item-details">
-                <div class="product-name">
-                  Intermediate Size Basketball
+              <label class="delivery-option">
+                <input type="radio" class="delivery-option-input" name="delivery-option-1" />
+                <div>
+                  <p class="delivery-option-date">Wednesday, June 15</p>
+                  <p class="delivery-option-price">$4.99 - Shipping</p>
                 </div>
-                <div class="product-price">
-                  $20.95
-                </div>
-                <div class="product-quantity">
-                  <span>
-                    Quantity: <span class="quantity-label">1</span>
-                  </span>
-                  <span class="update-quantity-link link-primary">
-                    Update
-                  </span>
-                  <span class="delete-quantity-link link-primary">
-                    Delete
-                  </span>
-                </div>
-              </div>
+              </label>
 
-              <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
+              <label class="delivery-option">
+                <input type="radio" class="delivery-option-input" name="delivery-option-1" />
+                <div>
+                  <p class="delivery-option-date">Monday, June 13</p>
+                  <p class="delivery-option-price">$9.99 - Shipping</p>
                 </div>
-
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" class="delivery-option-input"
-                    name="delivery-option-2">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </label>
             </div>
           </div>
         </div>
 
-        <div class="payment-summary">
-          <div class="payment-summary-title">
-            Order Summary
-          </div>
+        <!-- Item 2 -->
+        <div class="cart-item-container">
+          <p class="delivery-date">Delivery date: Wednesday, June 15</p>
 
-          <div class="payment-summary-row">
-            <div>Items (3):</div>
-            <div class="payment-summary-money">$42.75</div>
-          </div>
+          <div class="cart-item-details-grid">
+            <img class="product-image" src="images/products/intermediate-composite-basketball.jpg"
+              alt="Intermediate Size Basketball" />
 
-          <div class="payment-summary-row">
-            <div>Shipping &amp; handling:</div>
-            <div class="payment-summary-money">$4.99</div>
-          </div>
+            <div class="cart-item-details">
+              <h2 class="product-name">Intermediate Size Basketball</h2>
+              <p class="product-price">$20.95</p>
 
-          <div class="payment-summary-row subtotal-row">
-            <div>Total before tax:</div>
-            <div class="payment-summary-money">$47.74</div>
-          </div>
+              <div class="product-quantity">
+                <span>Quantity: <span class="quantity-label">1</span></span>
+                <button type="button" class="update-quantity-link link-primary">Update</button>
+                <button type="button" class="delete-quantity-link link-primary">Delete</button>
+              </div>
+            </div>
 
-          <div class="payment-summary-row">
-            <div>Estimated tax (10%):</div>
-            <div class="payment-summary-money">$4.77</div>
-          </div>
+            <div class="delivery-options">
+              <p class="delivery-options-title">Choose a delivery option:</p>
 
-          <div class="payment-summary-row total-row">
-            <div>Order total:</div>
-            <div class="payment-summary-money">$52.51</div>
-          </div>
+              <label class="delivery-option">
+                <input type="radio" class="delivery-option-input" name="delivery-option-2" />
+                <div>
+                  <p class="delivery-option-date">Tuesday, June 21</p>
+                  <p class="delivery-option-price">FREE Shipping</p>
+                </div>
+              </label>
 
-          <button class="place-order-button button-primary">
-            Place your order
-          </button>
+              <label class="delivery-option">
+                <input type="radio" checked class="delivery-option-input" name="delivery-option-2" />
+                <div>
+                  <p class="delivery-option-date">Wednesday, June 15</p>
+                  <p class="delivery-option-price">$4.99 - Shipping</p>
+                </div>
+              </label>
+
+              <label class="delivery-option">
+                <input type="radio" class="delivery-option-input" name="delivery-option-2" />
+                <div>
+                  <p class="delivery-option-date">Monday, June 13</p>
+                  <p class="delivery-option-price">$9.99 - Shipping</p>
+                </div>
+              </label>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Payment Summary -->
+      <aside class="payment-summary">
+        <h2 class="payment-summary-title">Order Summary</h2>
+
+        <div class="payment-summary-row">
+          <span>Items (3):</span>
+          <span class="payment-summary-money">$42.75</span>
+        </div>
+
+        <div class="payment-summary-row">
+          <span>Shipping &amp; handling:</span>
+          <span class="payment-summary-money">$4.99</span>
+        </div>
+
+        <div class="payment-summary-row subtotal-row">
+          <span>Total before tax:</span>
+          <span class="payment-summary-money">$47.74</span>
+        </div>
+
+        <div class="payment-summary-row">
+          <span>Estimated tax (10%):</span>
+          <span class="payment-summary-money">$4.77</span>
+        </div>
+
+        <div class="payment-summary-row total-row">
+          <strong>Order total:</strong>
+          <strong class="payment-summary-money">$52.51</strong>
+        </div>
+
+        <button type="button" class="place-order-button button-primary">
+          Place your order
+        </button>
+      </aside>
     </div>
-  </body>
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2025 All right are reserved developed by Allan Lucky.</p>
+      <p>
+        Built by <strong>Lucky Tsori</strong> | Inspired by
+        <a href="https://www.amazon.com" target="_blank" class="footer-link">Amazon.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+
 </html>
