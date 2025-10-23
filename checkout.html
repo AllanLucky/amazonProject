@@ -46,106 +46,8 @@
 
     <div class="checkout-grid">
       <!-- Order Summary -->
-      <section class="order-summary">
-        <!-- Item 1 -->
-        <div class="cart-item-container">
-          <p class="delivery-date">Delivery date: Tuesday, June 21</p>
-
-          <div class="cart-item-details-grid">
-            <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg"
-              alt="Black and Gray Athletic Cotton Socks - 6 Pairs" />
-
-            <div class="cart-item-details">
-              <h2 class="product-name">
-                Black and Gray Athletic Cotton Socks - 6 Pairs
-              </h2>
-              <p class="product-price">$10.90</p>
-
-              <div class="product-quantity">
-                <span>Quantity: <span class="quantity-label">2</span></span>
-                <button class="update-quantity-link link-primary">Update</button>
-                <button class="delete-quantity-link link-primary">Delete</button>
-              </div>
-            </div>
-
-            <div class="delivery-options">
-              <p class="delivery-options-title">Choose a delivery option:</p>
-
-              <label class="delivery-option">
-                <input type="radio" checked class="delivery-option-input" name="delivery-option-1" />
-                <div>
-                  <p class="delivery-option-date">Tuesday, June 21</p>
-                  <p class="delivery-option-price">FREE Shipping</p>
-                </div>
-              </label>
-
-              <label class="delivery-option">
-                <input type="radio" class="delivery-option-input" name="delivery-option-1" />
-                <div>
-                  <p class="delivery-option-date">Wednesday, June 15</p>
-                  <p class="delivery-option-price">$4.99 - Shipping</p>
-                </div>
-              </label>
-
-              <label class="delivery-option">
-                <input type="radio" class="delivery-option-input" name="delivery-option-1" />
-                <div>
-                  <p class="delivery-option-date">Monday, June 13</p>
-                  <p class="delivery-option-price">$9.99 - Shipping</p>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="cart-item-container">
-          <p class="delivery-date">Delivery date: Wednesday, June 15</p>
-
-          <div class="cart-item-details-grid">
-            <img class="product-image" src="images/products/intermediate-composite-basketball.jpg"
-              alt="Intermediate Size Basketball" />
-
-            <div class="cart-item-details">
-              <h2 class="product-name">Intermediate Size Basketball</h2>
-              <p class="product-price">$20.95</p>
-
-              <div class="product-quantity">
-                <span>Quantity: <span class="quantity-label">1</span></span>
-                <button type="button" class="update-quantity-link link-primary">Update</button>
-                <button type="button" class="delete-quantity-link link-primary">Delete</button>
-              </div>
-            </div>
-
-            <div class="delivery-options">
-              <p class="delivery-options-title">Choose a delivery option:</p>
-
-              <label class="delivery-option">
-                <input type="radio" class="delivery-option-input" name="delivery-option-2" />
-                <div>
-                  <p class="delivery-option-date">Tuesday, June 21</p>
-                  <p class="delivery-option-price">FREE Shipping</p>
-                </div>
-              </label>
-
-              <label class="delivery-option">
-                <input type="radio" checked class="delivery-option-input" name="delivery-option-2" />
-                <div>
-                  <p class="delivery-option-date">Wednesday, June 15</p>
-                  <p class="delivery-option-price">$4.99 - Shipping</p>
-                </div>
-              </label>
-
-              <label class="delivery-option">
-                <input type="radio" class="delivery-option-input" name="delivery-option-2" />
-                <div>
-                  <p class="delivery-option-date">Monday, June 13</p>
-                  <p class="delivery-option-price">$9.99 - Shipping</p>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
+      <section class="order-summary js-order-summary">
+        <!-- Cart items will be dynamically inserted here by checkout.js -->
       </section>
 
       <!-- Payment Summary -->
@@ -184,16 +86,18 @@
     </div>
   </main>
 
-  <!-- ✅ Footer -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="footer-container">
-      <p>&copy; 2025 All right are reserved developed by Allan Lucky.</p>
+      <p>&copy; 2025 All rights reserved, developed by Allan Lucky.</p>
       <p>
         Built by <strong>Lucky Tsori</strong> | Inspired by
-        <a href="https://www.amazon.com" target="_blank" class="footer-link">Amazon.com</a>
+        <a href="https://www.amazon.com" target="_blank" class="footer-link" rel="noopener noreferrer">Amazon.com</a>
       </p>
     </div>
   </footer>
+
+  <script type="module" src="scripts/checkout.js"></script>
 </body>
 
 </html>
