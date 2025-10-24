@@ -1,12 +1,18 @@
-import { cart, removeFromCart, addToCart } from "../data/cart.js";
-import { products } from "../data/products.js";
-import { formatCurrency } from "./utils/money.js";
+import { cart, removeFromCart, addToCart, updateDeliveryOption } from "../data/cart.js";
 import { hello } from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";;
 import { deliveryOptions } from "../data/deliveryOptions.js";
+import { products } from "../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
+// =========================
+// DOM Reference
+// =========================
 const orderSummaryContainer = document.querySelector('.js-order-summary');
 
+// =========================
+// Main Render Function
+// =========================
 function renderCart() {
   if (!orderSummaryContainer) return;
 
@@ -15,14 +21,15 @@ function renderCart() {
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
     const matchingProduct = products.find(product => product.id === productId);
-
     if (!matchingProduct) return;
 
-    const deliveryHTML = renderDeliveryOptions(productId);
+    const deliveryHTML = renderDeliveryOptions(productId, cartItem.deliveryOptionId);
 
     cartSummaryHTML += `
       <div class="cart-item-container" data-product-id="${productId}">
-        <p class="delivery-date">Delivery date: ${dayjs().add(7, 'days').format('dddd, MMMM D, YYYY')}</p>
+        <p class="delivery-date">
+          Delivery date: ${dayjs().add(7, 'days').format('dddd, MMMM D, YYYY')}
+        </p>
 
         <div class="cart-item-details-grid">
           <img class="product-image" src="${matchingProduct.image}" alt="${matchingProduct.name}" />
@@ -41,10 +48,14 @@ function renderCart() {
                   value="${cartItem.quantity}" 
                 />
               </span>
-              <button class="update-quantity-link link-primary js-update-link" data-product-id="${productId}">
+              <button 
+                class="update-quantity-link link-primary js-update-link" 
+                data-product-id="${productId}">
                 Update
               </button>
-              <button class="delete-quantity-link link-primary js-delete-link" data-product-id="${productId}">
+              <button 
+                class="delete-quantity-link link-primary js-delete-link" 
+                data-product-id="${productId}">
                 Delete
               </button>
             </div>
@@ -63,42 +74,44 @@ function renderCart() {
   attachEventListeners();
 }
 
-/**
- * ✅ Generate delivery options for each product
- * Each product’s radio buttons now have their own unique `name`
- */
-function renderDeliveryOptions(productId) {
-  let html = '';
+// =========================
+// Delivery Options Renderer
+// =========================
+function renderDeliveryOptions(productId, selectedOptionId) {
   const today = dayjs();
 
-  deliveryOptions.forEach((option, index) => {
+  return deliveryOptions.map(option => {
     const deliveryDate = today.add(option.deliverDays, 'days');
     const dateString = deliveryDate.format('dddd, MMMM D, YYYY');
-    const priceString = option.priceCents === 0 ? 'FREE' : `$${formatCurrency(option.priceCents)} -`;
+    const priceString = option.priceCents === 0
+      ? 'FREE Shipping'
+      : `$${formatCurrency(option.priceCents)} - Shipping`;
 
-    html += `
-      <label class="delivery-option">
+    return `
+      <label 
+        class="delivery-option js-delivery-option" 
+        data-product-id="${productId}" 
+        data-delivery-option-id="${option.id}">
         <input 
           type="radio" 
           name="delivery-option-${productId}" 
           class="delivery-option-input"
-          ${index === 0 ? 'checked' : ''}
+          ${option.id === selectedOptionId ? 'checked' : ''}
         />
         <div>
           <p class="delivery-option-date">${dateString}</p>
-          <p class="delivery-option-price">${priceString} Shipping</p>
+          <p class="delivery-option-price">${priceString}</p>
         </div>
       </label>
     `;
-  });
-
-  return html;
+  }).join('');
 }
 
-/**
- * 🧩 Delete and update buttons logic
- */
+// =========================
+// Event Listeners
+// =========================
 function attachEventListeners() {
+  // 🗑 Delete
   document.querySelectorAll('.js-delete-link').forEach((button) => {
     button.addEventListener('click', (event) => {
       const productId = event.currentTarget.dataset.productId;
@@ -107,6 +120,7 @@ function attachEventListeners() {
     });
   });
 
+  // ✏️ Update Quantity
   document.querySelectorAll('.js-update-link').forEach((button) => {
     button.addEventListener('click', () => {
       const productId = button.dataset.productId;
@@ -129,7 +143,18 @@ function attachEventListeners() {
       renderCart();
     });
   });
+
+  // 🚚 Delivery Options
+  document.querySelectorAll('.js-delivery-option').forEach((element) => {
+    element.addEventListener('click', () => {
+      const productId = element.dataset.productId;
+      const deliveryOptionId = element.dataset.deliveryOptionId;
+      updateDeliveryOption(productId, deliveryOptionId);
+    });
+  });
 }
 
-// ✅ Initial render
+// =========================
+// Initial Render
+// =========================
 renderCart();
