@@ -250,3 +250,19 @@
 .place-order-button:active {
   transform: translateY(1px);
 }
+
+/* Empty Cart Styling */
+.payment-summary.empty-cart {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid #e3e6e6;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #555;
+}
+
+.empty-cart-message {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 15px;
+}

@@ -7,6 +7,17 @@ export function renderPaymentSummary() {
   const paymentSummaryContainer = document.querySelector(".js-payment-summary");
   if (!paymentSummaryContainer) return;
 
+  // Clear summary if cart is empty
+  if (cart.length === 0) {
+    paymentSummaryContainer.innerHTML = `
+      <div class="payment-summary empty-cart" aria-label="Payment summary">
+        <h2 class="payment-summary-title">Order Summary</h2>
+        <p class="empty-cart-message">Your cart is currently empty.</p>
+      </div>
+    `;
+    return;
+  }
+
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
@@ -33,27 +44,27 @@ export function renderPaymentSummary() {
 
       <div class="payment-summary-row">
         <span>Items (${itemCount}):</span>
-        <span class="payment-summary-money">${formatCurrency(productPriceCents)}</span>
+        <span class="payment-summary-money">$${formatCurrency(productPriceCents)}</span>
       </div>
 
       <div class="payment-summary-row">
         <span>Shipping &amp; handling:</span>
-        <span class="payment-summary-money">${formatCurrency(shippingPriceCents)}</span>
+        <span class="payment-summary-money">$${formatCurrency(shippingPriceCents)}</span>
       </div>
 
       <div class="payment-summary-row subtotal-row">
         <span>Total before tax:</span>
-        <span class="payment-summary-money">${formatCurrency(totalBeforeTaxCents)}</span>
+        <span class="payment-summary-money">$${formatCurrency(totalBeforeTaxCents)}</span>
       </div>
 
       <div class="payment-summary-row">
         <span>Estimated tax (10%):</span>
-        <span class="payment-summary-money">${formatCurrency(taxCents)}</span>
+        <span class="payment-summary-money">$${formatCurrency(taxCents)}</span>
       </div>
 
       <div class="payment-summary-row total-row">
         <strong>Order total:</strong>
-        <strong class="payment-summary-money">${formatCurrency(totalCents)}</strong>
+        <strong class="payment-summary-money">$${formatCurrency(totalCents)}</strong>
       </div>
 
       <button type="button" class="place-order-button button-primary" aria-label="Place your order">
