@@ -1,10 +1,4 @@
 
-// Save cart to localStorage
-function saveToStorage() {
-  localStorage.setItem('cart', JSON.stringify(cart));
-}
-
-// Load cart from localStorage or initialize default
 export let cart = JSON.parse(localStorage.getItem('cart')) || [
   {
     productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
@@ -18,13 +12,23 @@ export let cart = JSON.parse(localStorage.getItem('cart')) || [
   }
 ];
 
-// Validate cart data
+// -------------------------
+// 2️⃣ Validate Cart Data
+// -------------------------
 if (!Array.isArray(cart) || cart.some(item => !item.productId)) {
   cart = [];
   saveToStorage();
 }
 
-// Add product to cart
+// -------------------------
+// 3️⃣ Storage Management
+// -------------------------
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+
+// ➕ Add product to cart
 export function addToCart(productId) {
   const existingItem = cart.find(item => item.productId === productId);
 
@@ -41,22 +45,22 @@ export function addToCart(productId) {
   saveToStorage();
 }
 
-// Remove product from cart
+// ➖ Remove product from cart
 export function removeFromCart(productId) {
   cart = cart.filter(item => item.productId !== productId);
   saveToStorage();
 }
 
-// Get total item count
-export function getCartItemCount() {
-  return cart.reduce((total, item) => total + item.quantity, 0);
-}
-
-// Update delivery option
+// 🔄 Update delivery option
 export function updateDeliveryOption(productId, deliveryOptionId) {
   const product = cart.find(item => item.productId === productId);
   if (product) {
     product.deliveryOptionId = deliveryOptionId;
     saveToStorage();
   }
+}
+
+// 🔢 Get total item count
+export function getCartItemCount() {
+  return cart.reduce((total, item) => total + item.quantity, 0);
 }
