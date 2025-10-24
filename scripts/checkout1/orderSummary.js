@@ -1,9 +1,10 @@
-import { cart, removeFromCart, addToCart, updateDeliveryOption } from "../../data/cart.js";
+import { cart, removeFromCart, updateDeliveryOption } from "../../data/cart.js";
 import { hello } from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions } from "../../data/deliveryOptions.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
   const orderSummaryContainer = document.querySelector(".js-order-summary");
@@ -25,7 +26,7 @@ export function renderOrderSummary() {
       );
 
       const selectedDate = dayjs()
-        .add(selectedOption.deliverDays, "days")
+        .add(selectedOption?.deliverDays || 0, "days")
         .format("dddd, MMMM D, YYYY");
 
       const deliveryHTML = renderDeliveryOptions(productId, cartItem.deliveryOptionId);
@@ -41,7 +42,7 @@ export function renderOrderSummary() {
 
             <div class="cart-item-details">
               <h2 class="product-name">${matchingProduct.name}</h2>
-              <p class="product-price">$${formatCurrency(matchingProduct.priceCents)}</p>
+              <p class="product-price">$${formatCurrency(matchingProduct.priceCents * cartItem.quantity)}</p>
 
               <div class="product-quantity">
                 <span>
@@ -77,6 +78,7 @@ export function renderOrderSummary() {
 
     orderSummaryContainer.innerHTML = cartSummaryHTML;
     attachEventListeners();
+    renderPaymentSummary(); // Ensure payment summary updates after cart render
   }
 
   // -------------------------
@@ -149,7 +151,7 @@ export function renderOrderSummary() {
           localStorage.setItem("cart", JSON.stringify(cart));
         }
 
-        renderCart();
+        renderCart(); // Re-render cart and payment summary
       });
     });
 
@@ -160,7 +162,6 @@ export function renderOrderSummary() {
         const deliveryOptionId = element.dataset.deliveryOptionId;
         const deliveryDate = element.dataset.deliveryDate;
 
-        // Update cart data
         updateDeliveryOption(productId, deliveryOptionId);
 
         // Update UI date instantly
@@ -169,13 +170,10 @@ export function renderOrderSummary() {
         );
         const dateEl = container.querySelector(".js-delivery-date");
         dateEl.textContent = `Delivery date: ${deliveryDate}`;
+
+        renderPaymentSummary(); // Update totals dynamically
       });
     });
   }
-
-  // -------------------------
-  // Initial Render
-  // -------------------------
   renderCart();
 }
-
