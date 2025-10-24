@@ -3,7 +3,7 @@
    =============================== */
 
 .main {
-  max-width: 1100px;
+  max-width: 1350px;
   padding: 0 30px;
   margin: 140px auto 100px auto;
 }
@@ -50,17 +50,15 @@
 
 .cart-item-container {
   margin-bottom: 15px;
+  /* padding: 40px; */
 }
 
 .payment-summary {
   padding-bottom: 10px;
-}
-
-@media (max-width: 1000px) {
-  .payment-summary {
-    grid-row: 1;
-    margin-bottom: 15px;
-  }
+  width: 100%;
+  /* make it take full container width */
+  box-sizing: border-box;
+  /* include padding in width */
 }
 
 /* Delivery Date */
@@ -105,15 +103,16 @@
 .product-price {
   color: #b12704;
   font-weight: 700;
-  margin-bottom: 8px;
+  padding: 30px;
 }
 
 .product-quantity {
   font-size: 14px;
   color: #555;
+  margin-bottom: 30px;
 }
 
-/* Quantity Buttons */
+/* Buttons */
 .product-quantity button {
   margin-left: 8px;
   padding: 8px 16px;
@@ -126,7 +125,7 @@
   margin-top: 20px;
 }
 
-/* Update button style */
+/* Update / Delete buttons */
 .update-quantity-link {
   background-color: #007185;
   color: #fff;
@@ -138,7 +137,6 @@
   transform: translateY(-1px);
 }
 
-/* Delete button style (Danger) */
 .delete-quantity-link {
   background-color: #d93025;
   color: #fff;
@@ -203,6 +201,12 @@
   font-size: 15px;
   margin-bottom: 10px;
   color: #444;
+  width: 100%;
+  /* make row fully responsive */
+  max-width: 100%;
+  /* never overflow */
+  box-sizing: border-box;
+  /* include padding */
 }
 
 .payment-summary-money {
@@ -211,9 +215,6 @@
 
 .subtotal-row .payment-summary-money {
   border-top: 1px solid #e3e6e6;
-}
-
-.subtotal-row div {
   padding-top: 10px;
 }
 

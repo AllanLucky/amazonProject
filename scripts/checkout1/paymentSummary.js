@@ -1,0 +1,64 @@
+import { cart } from "../../data/cart.js";
+import { products } from "../../data/products.js";
+import { deliveryOptions } from "../../data/deliveryOptions.js";
+import { formatCurrency } from "../utils/money.js";
+
+export function renderPaymentSummary() {
+  const paymentSummaryContainer = document.querySelector(".js-payment-summary");
+  if (!paymentSummaryContainer) return;
+
+  let productPriceCents = 0;
+  let shippingPriceCents = 0;
+
+  cart.forEach((cartItem) => {
+    const product = products.find(p => p.id === cartItem.productId);
+    if (!product) return;
+
+    const deliveryOption = deliveryOptions.find(opt => opt.id === cartItem.deliveryOptionId);
+    const shippingCents = deliveryOption ? deliveryOption.priceCents : 0;
+
+    productPriceCents += product.priceCents * cartItem.quantity;
+    shippingPriceCents += shippingCents;
+  });
+
+  const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
+  const taxCents = totalBeforeTaxCents * 0.1; // 10% tax
+  const totalCents = totalBeforeTaxCents + taxCents;
+
+  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  paymentSummaryContainer.innerHTML = `
+    <div class="payment-summary" aria-label="Payment summary">
+      <h2 class="payment-summary-title">Order Summary</h2>
+
+      <div class="payment-summary-row">
+        <span>Items (${itemCount}):</span>
+        <span class="payment-summary-money">${formatCurrency(productPriceCents)}</span>
+      </div>
+
+      <div class="payment-summary-row">
+        <span>Shipping &amp; handling:</span>
+        <span class="payment-summary-money">${formatCurrency(shippingPriceCents)}</span>
+      </div>
+
+      <div class="payment-summary-row subtotal-row">
+        <span>Total before tax:</span>
+        <span class="payment-summary-money">${formatCurrency(totalBeforeTaxCents)}</span>
+      </div>
+
+      <div class="payment-summary-row">
+        <span>Estimated tax (10%):</span>
+        <span class="payment-summary-money">${formatCurrency(taxCents)}</span>
+      </div>
+
+      <div class="payment-summary-row total-row">
+        <strong>Order total:</strong>
+        <strong class="payment-summary-money">${formatCurrency(totalCents)}</strong>
+      </div>
+
+      <button type="button" class="place-order-button button-primary" aria-label="Place your order">
+        Place your order
+      </button>
+    </div>
+  `;
+}
