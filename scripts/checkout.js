@@ -1,12 +1,12 @@
 import { cart, removeFromCart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
+import { hello } from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
+import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";;
+import { deliveryOptions } from "../data/deliveryOptions.js";
 
 const orderSummaryContainer = document.querySelector('.js-order-summary');
 
-/**
- * Render the cart items into the DOM
- */
 function renderCart() {
   if (!orderSummaryContainer) return;
 
@@ -15,11 +15,14 @@ function renderCart() {
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
     const matchingProduct = products.find(product => product.id === productId);
+
     if (!matchingProduct) return;
+
+    const deliveryHTML = renderDeliveryOptions(productId);
 
     cartSummaryHTML += `
       <div class="cart-item-container" data-product-id="${productId}">
-        <p class="delivery-date">Delivery date: Tuesday, June 21</p>
+        <p class="delivery-date">Delivery date: ${dayjs().add(7, 'days').format('dddd, MMMM D, YYYY')}</p>
 
         <div class="cart-item-details-grid">
           <img class="product-image" src="${matchingProduct.image}" alt="${matchingProduct.name}" />
@@ -29,7 +32,8 @@ function renderCart() {
             <p class="product-price">$${formatCurrency(matchingProduct.priceCents)}</p>
 
             <div class="product-quantity">
-              <span>Quantity: 
+              <span>
+                Quantity:
                 <input 
                   type="number" 
                   class="quantity-input" 
@@ -48,43 +52,7 @@ function renderCart() {
 
           <div class="delivery-options">
             <p class="delivery-options-title">Choose a delivery option:</p>
-
-            <label class="delivery-option">
-              <input 
-                type="radio" 
-                checked 
-                class="delivery-option-input" 
-                name="delivery-option-${productId}" 
-              />
-              <div>
-                <p class="delivery-option-date">Tuesday, June 21</p>
-                <p class="delivery-option-price">FREE Shipping</p>
-              </div>
-            </label>
-
-            <label class="delivery-option">
-              <input 
-                type="radio" 
-                class="delivery-option-input" 
-                name="delivery-option-${productId}" 
-              />
-              <div>
-                <p class="delivery-option-date">Wednesday, June 15</p>
-                <p class="delivery-option-price">$4.99 - Shipping</p>
-              </div>
-            </label>
-
-            <label class="delivery-option">
-              <input 
-                type="radio" 
-                class="delivery-option-input" 
-                name="delivery-option-${productId}" 
-              />
-              <div>
-                <p class="delivery-option-date">Monday, June 13</p>
-                <p class="delivery-option-price">$9.99 - Shipping</p>
-              </div>
-            </label>
+            ${deliveryHTML}
           </div>
         </div>
       </div>
@@ -92,47 +60,76 @@ function renderCart() {
   });
 
   orderSummaryContainer.innerHTML = cartSummaryHTML;
-  attachEventListeners(); // Reattach listeners
+  attachEventListeners();
 }
 
 /**
- * Attach Delete and Update button listeners
+ * ✅ Generate delivery options for each product
+ * Each product’s radio buttons now have their own unique `name`
+ */
+function renderDeliveryOptions(productId) {
+  let html = '';
+  const today = dayjs();
+
+  deliveryOptions.forEach((option, index) => {
+    const deliveryDate = today.add(option.deliverDays, 'days');
+    const dateString = deliveryDate.format('dddd, MMMM D, YYYY');
+    const priceString = option.priceCents === 0 ? 'FREE' : `$${formatCurrency(option.priceCents)} -`;
+
+    html += `
+      <label class="delivery-option">
+        <input 
+          type="radio" 
+          name="delivery-option-${productId}" 
+          class="delivery-option-input"
+          ${index === 0 ? 'checked' : ''}
+        />
+        <div>
+          <p class="delivery-option-date">${dateString}</p>
+          <p class="delivery-option-price">${priceString} Shipping</p>
+        </div>
+      </label>
+    `;
+  });
+
+  return html;
+}
+
+/**
+ * 🧩 Delete and update buttons logic
  */
 function attachEventListeners() {
-  // Handle delete button clicks
-  document.querySelectorAll('.js-delete-link').forEach((link) => {
-    link.addEventListener('click', (event) => {
+  document.querySelectorAll('.js-delete-link').forEach((button) => {
+    button.addEventListener('click', (event) => {
       const productId = event.currentTarget.dataset.productId;
       removeFromCart(productId);
-      renderCart(); // Refresh UI
-      console.log(`Deleted product ${productId}`, cart);
+      renderCart();
     });
   });
 
-  // Handle update quantity button clicks
-  document.querySelectorAll('.js-update-link').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const productId = link.dataset.productId;
-      const input = document.querySelector(`.cart-item-container[data-product-id="${productId}"] .quantity-input`);
+  document.querySelectorAll('.js-update-link').forEach((button) => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+      const input = document.querySelector(
+        `.cart-item-container[data-product-id="${productId}"] .quantity-input`
+      );
       const newQuantity = parseInt(input.value, 10);
 
-      // Validate quantity
       if (isNaN(newQuantity) || newQuantity < 1) {
         alert("Please enter a valid quantity (1 or more).");
         return;
       }
 
-      // Update cart
-      const item = cart.find(item => item.productId === productId);
+      const item = cart.find((item) => item.productId === productId);
       if (item) {
         item.quantity = newQuantity;
-        console.log(`Updated product ${productId} quantity to ${newQuantity}`, cart);
+        localStorage.setItem('cart', JSON.stringify(cart));
       }
 
-      renderCart(); // Refresh UI
+      renderCart();
     });
   });
 }
 
-// Initial render
+// ✅ Initial render
 renderCart();

@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Checkout</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout</title>
 
   <!-- Favicon -->
   <link rel="icon" href="images/amazon-mobile-logo.png" type="image/png" />
@@ -20,7 +20,9 @@
 </head>
 
 <body>
+  <!-- ========================= -->
   <!-- Header -->
+  <!-- ========================= -->
   <header class="checkout-header">
     <div class="header-content">
       <div class="checkout-header-left-section">
@@ -40,18 +42,20 @@
     </div>
   </header>
 
-  <!-- Main -->
+  <!-- ========================= -->
+  <!-- Main Content -->
+  <!-- ========================= -->
   <main class="main">
     <h1 class="page-title">Review your order</h1>
 
     <div class="checkout-grid">
       <!-- Order Summary -->
-      <section class="order-summary js-order-summary">
+      <section class="order-summary js-order-summary" aria-label="Order summary">
         <!-- Cart items will be dynamically inserted here by checkout.js -->
       </section>
 
       <!-- Payment Summary -->
-      <aside class="payment-summary">
+      <aside class="payment-summary" aria-label="Payment summary">
         <h2 class="payment-summary-title">Order Summary</h2>
 
         <div class="payment-summary-row">
@@ -79,24 +83,29 @@
           <strong class="payment-summary-money">$52.51</strong>
         </div>
 
-        <button type="button" class="place-order-button button-primary">
+        <button type="button" class="place-order-button button-primary" aria-label="Place your order">
           Place your order
         </button>
       </aside>
     </div>
   </main>
 
+  <!-- ========================= -->
   <!-- Footer -->
+  <!-- ========================= -->
   <footer class="footer">
     <div class="footer-container">
-      <p>&copy; 2025 All rights reserved, developed by Allan Lucky.</p>
+      <p>&copy; 2025 All rights reserved, developed by <strong>Allan Lucky</strong>.</p>
       <p>
         Built by <strong>Lucky Tsori</strong> | Inspired by
-        <a href="https://www.amazon.com" target="_blank" class="footer-link" rel="noopener noreferrer">Amazon.com</a>
+        <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+          Amazon.com
+        </a>
       </p>
     </div>
   </footer>
 
+  <!-- Scripts -->
   <script type="module" src="scripts/checkout.js"></script>
 </body>
 
