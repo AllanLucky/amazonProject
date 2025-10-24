@@ -10,10 +10,7 @@ describe('Test Suite: addToCart', () => {
   it('should add a new product to the cart when not already in cart', () => {
     const productId = products[0].id;
     addToCart(productId);
-    // spyon(localStorage, 'getItem').and.callFake(() => {
-    //   return JSON.stringify([]);
-    // })
-
+    
     expect(cart.length).toEqual(1);
     expect(cart[0].productId).toEqual(productId);
     expect(cart[0].quantity).toEqual(1);
