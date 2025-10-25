@@ -24,7 +24,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-price">
-        ${product.getPrice()}
+        ${product.getPrice(1)} <!-- initial quantity 1 -->
       </div>
 
       <div class="product-quantity-container">
@@ -35,6 +35,8 @@ products.forEach((product) => {
             </option>`).join('')}
         </select>
       </div>
+
+     ${/* product.extraInfoHTML() */ ''}
 
       <div class="added-to-cart js-added-message" style="display: none;">
         <img src="images/icons/checkmark.png" alt="Added">
@@ -52,27 +54,38 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+// Update price dynamically when quantity changes
+document.querySelectorAll('.product-container').forEach((container) => {
+  const select = container.querySelector('.js-quantity-select');
+  const priceEl = container.querySelector('.product-price');
+  const productId = container.querySelector('.js-add-to-cart').dataset.productId;
+  const product = products.find(p => p.id === productId);
+
+  select.addEventListener('change', () => {
+    const quantity = parseInt(select.value, 10);
+    priceEl.textContent = product.getPrice(quantity);
+  });
+});
+
 function updateCartQuantity() {
-  // Update cart badge
   let cartQuantity = 0;
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity;
   });
-  return cartQuantity; // <-- return the total quantity
+  return cartQuantity;
 }
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
     addToCart(productId);
-    const cartQuantity = updateCartQuantity(); // <-- get the returned value
+    const cartQuantity = updateCartQuantity();
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
     console.log(cart);
   });
 });
 
-
-// ✅ ======= HAMBURGER MENU SCRIPT (ADDED BELOW) =======
+// ✅ Hamburger Menu
 document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
   const menu = document.querySelector('.amazon-header-right-section');
