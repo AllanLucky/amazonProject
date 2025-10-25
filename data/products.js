@@ -21,10 +21,6 @@ class Product {
   getPrice(quantity) {
     return `$${formatCurrency(this.priceCents * quantity)}`;
   }
-
-  // extraInfoHTML() {
-  //   return '';
-  // }
 }
 
 class Clothing extends Product {
@@ -35,18 +31,6 @@ class Clothing extends Product {
     this.sizeChartLink = productDetails.sizeChartLink;
 
   }
-
-  // extraInfoHTML() {
-  //   return `
-
-  //   <a href="${this.sizeChartLink}" target="_blank">
-
-  //   Size Chart
-
-  //   </a>
-
-  //   `;
-  // }
 }
 
 export const products = [
