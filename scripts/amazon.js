@@ -2,7 +2,6 @@ import { cart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-
 let productsHTML = '';
 products.forEach((product) => {
   productsHTML += `
@@ -70,4 +69,18 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
     console.log(cart);
   });
+});
+
+
+// ✅ ======= HAMBURGER MENU SCRIPT (ADDED BELOW) =======
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger');
+  const menu = document.querySelector('.amazon-header-right-section');
+
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menu.classList.toggle('active');
+    });
+  }
 });

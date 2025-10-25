@@ -16,24 +16,19 @@
   z-index: 1000;
 
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s ease;
 }
 
+/* ===== Left Section ===== */
 .amazon-header-left-section {
-  width: 180px;
   display: flex;
   align-items: center;
-}
-
-@media (max-width: 800px) {
-  .amazon-header-left-section {
-    width: auto;
-  }
+  gap: 10px;
 }
 
 /* ===== Logo ===== */
 .amazon-logo {
   width: 120px;
-  margin-top: 5px;
   cursor: pointer;
 }
 
@@ -108,18 +103,20 @@
 
 /* ===== Right Section ===== */
 .amazon-header-right-section {
-  width: 180px;
-  flex-shrink: 0;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 20px;
+  justify-content: flex-end;
+  gap: 25px;
 }
 
+/* ===== Orders & Returns ===== */
 .orders-link {
   color: white;
   text-decoration: none;
   transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .orders-link:hover {
@@ -127,13 +124,11 @@
 }
 
 .returns-text {
-  display: block;
   font-size: 13px;
   color: #ddd;
 }
 
 .orders-text {
-  display: block;
   font-size: 15px;
   font-weight: 700;
 }
@@ -145,6 +140,7 @@
   align-items: center;
   position: relative;
   text-decoration: none;
+  gap: 6px;
 }
 
 .cart-icon {
@@ -152,7 +148,6 @@
 }
 
 .cart-text {
-  margin-top: 12px;
   font-size: 15px;
   font-weight: 700;
 }
@@ -166,4 +161,208 @@
   left: 20px;
   width: 26px;
   text-align: center;
+}
+
+/* ===== Hamburger Menu ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 18px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== Animate Hamburger ===== */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== Responsive Navbar ===== */
+@media (max-width: 768px) {
+
+  /* Show hamburger */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hide top search bar */
+  .amazon-header-middle-section {
+    display: none;
+  }
+
+  /* Mobile dropdown menu */
+  .amazon-header-right-section {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background-color: #232f3e;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    display: none;
+    animation: dropdownFade 0.3s ease forwards;
+  }
+
+  /* Show menu when active */
+  .amazon-header-right-section.active {
+    display: flex;
+  }
+
+  /* Include search bar in mobile menu */
+  .amazon-header-right-section .amazon-header-middle-section {
+    display: flex;
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .amazon-header-right-section .search-bar {
+    flex: 1;
+    height: 38px;
+    font-size: 15px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .amazon-header-right-section .search-button {
+    width: 45px;
+    height: 38px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Stack cart and orders neatly */
+  .orders-link,
+  .cart-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  .orders-link {
+    flex-direction: row;
+  }
+
+  .returns-text {
+    display: none;
+  }
+
+  .header-link {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .header-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* ===== Animation ===== */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   Responsive Footer Styles
+   =============================== */
+
+.footer {
+  background-color: #232f3e;
+  color: #ffffff;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer p {
+  margin: 8px 0;
+}
+
+.footer strong {
+  color: #ffd814;
+}
+
+.footer-link {
+  color: #ffd814;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #f7ca00;
+}
+
+/* ===============================
+   Responsive Adjustments
+   =============================== */
+
+/* Medium Screens (Tablets) */
+@media (max-width: 768px) {
+  .footer {
+    font-size: 14px;
+    padding: 18px 10px;
+  }
+
+  .footer-container {
+    padding: 0 15px;
+  }
+}
+
+/* Small Screens (Mobile) */
+@media (max-width: 480px) {
+  .footer {
+    font-size: 13px;
+    padding: 15px 10px;
+  }
+
+  .footer p {
+    margin: 6px 0;
+  }
+
+  .footer strong {
+    display: block;
+    margin-top: 5px;
+  }
+
+  .footer a {
+    display: block;
+    margin-top: 5px;
+  }
 }
