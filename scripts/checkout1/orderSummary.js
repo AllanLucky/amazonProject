@@ -42,7 +42,7 @@ export function renderOrderSummary() {
 
             <div class="cart-item-details">
               <h2 class="product-name">${matchingProduct.name}</h2>
-              <p class="product-price">$${formatCurrency(matchingProduct.priceCents * cartItem.quantity)}</p>
+              <p class="product-price">${matchingProduct.getPrice(cartItem.quantity)}</p>
 
               <div class="product-quantity">
                 <span>
