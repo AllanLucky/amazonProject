@@ -64,3 +64,16 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
 export function getCartItemCount() {
   return cart.reduce((total, item) => total + item.quantity, 0);
 }
+
+
+
+
+export function loadCart(productDate) {
+  const xhr = new XMLHttpRequest();
+  xhr.addEventListener('load', () => {
+    console.log(xhr.response)
+    productDate();
+  });
+  xhr.open('GET', 'https://supersimplebackend.dev/cart');
+  xhr.send();
+}

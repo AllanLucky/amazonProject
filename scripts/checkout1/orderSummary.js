@@ -6,6 +6,7 @@ import { products } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
 
+
 export function renderOrderSummary() {
   const orderSummaryContainer = document.querySelector(".js-order-summary");
   if (!orderSummaryContainer) return;

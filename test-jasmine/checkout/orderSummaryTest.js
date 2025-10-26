@@ -1,7 +1,14 @@
 import { renderOrderSummary } from '../script/checkout1/orderSummary.js';
 import { cart } from '../../data/cart.js';
+import { loadProducts } from "../../data/products.js";
 
 describe('test suite: renderOrderSummary', () => {
+
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  });
 
   beforeEach(() => {
     // Clear any existing DOM content before each test
