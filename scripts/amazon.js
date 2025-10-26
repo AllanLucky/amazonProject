@@ -1,10 +1,14 @@
 import { cart, addToCart } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-let productsHTML = '';
-products.forEach((product) => {
-  productsHTML += `
+loadProducts(renderProductsGrid);
+
+function renderProductsGrid() {
+
+  let productsHTML = '';
+  products.forEach((product) => {
+    productsHTML += `
     <div class="product-container">
       <div class="product-image-container">
         <img class="product-image" src="${product.image}" alt="${product.name}">
@@ -50,57 +54,58 @@ products.forEach((product) => {
       </button>
     </div>
   `;
-});
-
-document.querySelector('.js-products-grid').innerHTML = productsHTML;
-
-// Update price dynamically when quantity changes
-document.querySelectorAll('.product-container').forEach((container) => {
-  const select = container.querySelector('.js-quantity-select');
-  const priceEl = container.querySelector('.product-price');
-  const productId = container.querySelector('.js-add-to-cart').dataset.productId;
-  const product = products.find(p => p.id === productId);
-
-  select.addEventListener('change', () => {
-    const quantity = parseInt(select.value, 10);
-    priceEl.textContent = product.getPrice(quantity);
   });
-});
 
-// -------------------------
-// Update Cart Quantity in Navbar
-// -------------------------
-function updateCartQuantity() {
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
-  const cartEl = document.querySelector('.js-cart-quantity');
-  if (cartEl) cartEl.textContent = cartQuantity;
-  return cartQuantity;
-}
+  document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-// Initialize cart quantity on page load
-updateCartQuantity();
+  // Update price dynamically when quantity changes
+  document.querySelectorAll('.product-container').forEach((container) => {
+    const select = container.querySelector('.js-quantity-select');
+    const priceEl = container.querySelector('.product-price');
+    const productId = container.querySelector('.js-add-to-cart').dataset.productId;
+    const product = products.find(p => p.id === productId);
 
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-  button.addEventListener('click', () => {
-    const productId = button.dataset.productId;
-    addToCart(productId);
-    updateCartQuantity();
-    console.log(cart);
-  });
-});
-
-// ✅ Hamburger Menu
-document.addEventListener('DOMContentLoaded', () => {
-  const hamburger = document.querySelector('.hamburger');
-  const menu = document.querySelector('.amazon-header-right-section');
-
-  if (hamburger && menu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      menu.classList.toggle('active');
+    select.addEventListener('change', () => {
+      const quantity = parseInt(select.value, 10);
+      priceEl.textContent = product.getPrice(quantity);
     });
+  });
+
+  // -------------------------
+  // Update Cart Quantity in Navbar
+  // -------------------------
+  function updateCartQuantity() {
+    let cartQuantity = 0;
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    });
+    const cartEl = document.querySelector('.js-cart-quantity');
+    if (cartEl) cartEl.textContent = cartQuantity;
+    return cartQuantity;
   }
-});
+
+  // Initialize cart quantity on page load
+  updateCartQuantity();
+
+  document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+      addToCart(productId);
+      updateCartQuantity();
+      console.log(cart);
+    });
+  });
+
+  // ✅ Hamburger Menu
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger');
+    const menu = document.querySelector('.amazon-header-right-section');
+
+    if (hamburger && menu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        menu.classList.toggle('active');
+      });
+    }
+  });
+}
