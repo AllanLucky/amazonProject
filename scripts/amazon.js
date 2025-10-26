@@ -36,7 +36,7 @@ products.forEach((product) => {
         </select>
       </div>
 
-     ${/* product.extraInfoHTML() */ ''}
+      ${/* product.extraInfoHTML() */ ''}
 
       <div class="added-to-cart js-added-message" style="display: none;">
         <img src="images/icons/checkmark.png" alt="Added">
@@ -67,20 +67,27 @@ document.querySelectorAll('.product-container').forEach((container) => {
   });
 });
 
+// -------------------------
+// Update Cart Quantity in Navbar
+// -------------------------
 function updateCartQuantity() {
   let cartQuantity = 0;
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity;
   });
+  const cartEl = document.querySelector('.js-cart-quantity');
+  if (cartEl) cartEl.textContent = cartQuantity;
   return cartQuantity;
 }
+
+// Initialize cart quantity on page load
+updateCartQuantity();
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
     addToCart(productId);
-    const cartQuantity = updateCartQuantity();
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    updateCartQuantity();
     console.log(cart);
   });
 });

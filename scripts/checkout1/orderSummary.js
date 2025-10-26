@@ -11,6 +11,16 @@ export function renderOrderSummary() {
   if (!orderSummaryContainer) return;
 
   // -------------------------
+  // Update Header Cart Quantity
+  // -------------------------
+  function updateHeaderCartQuantity() {
+    const quantityEl = document.querySelector(".js-cart-quantity");
+    if (!quantityEl) return;
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    quantityEl.textContent = totalQuantity;
+  }
+
+  // -------------------------
   // Render Cart
   // -------------------------
   function renderCart() {
@@ -79,6 +89,7 @@ export function renderOrderSummary() {
     orderSummaryContainer.innerHTML = cartSummaryHTML;
     attachEventListeners();
     renderPaymentSummary(); // Ensure payment summary updates after cart render
+    updateHeaderCartQuantity(); // Update header quantity
   }
 
   // -------------------------
@@ -175,5 +186,6 @@ export function renderOrderSummary() {
       });
     });
   }
+
   renderCart();
 }
