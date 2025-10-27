@@ -1,16 +1,13 @@
 import { renderOrderSummary } from "./checkout1/orderSummary.js";
 import { renderPaymentSummary } from "./checkout1/paymentSummary.js";
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
+
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js'
 
 Promise.all([
-  new Promise((resolve) => {
-    loadProducts(() => {
-      resolve('Value1');
-    });
-  }),
+  loadProductsFetch(),
   new Promise((resolve) => {
 
     loadCart(() => {
@@ -24,7 +21,7 @@ Promise.all([
 
 
 
-// new Promise((resolve) => {
+
 //   loadProducts(() => {
 //     resolve('Value1');
 //   });
