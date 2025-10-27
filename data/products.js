@@ -46,10 +46,14 @@ export function loadProductsFetch() {
       return new Product(productDetails);
     });
     console.log('load products')
-  });
+  }).catch(() => {
+    console.log('unexpected error. please try again later')
+  })
 
   return promise
 }
+
+loadProductsFetch();
 // loadProductsFetch(()=>{
 //   console.log('next step')
 // })
@@ -66,6 +70,10 @@ export function loadProducts(productDate) {
     });
     productDate();
   });
+
+  xhr.addEventListener('error', () => {
+    console.log('unexpected error. please try again later')
+  })
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
