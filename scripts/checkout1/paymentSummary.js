@@ -9,7 +9,7 @@ export function renderPaymentSummary() {
   if (!paymentSummaryContainer) return;
 
   // ✅ If cart is empty
-  if (cart.length === 0) {
+  if (cart.cartItems.length === 0) {
     paymentSummaryContainer.innerHTML = `
       <div class="payment-summary empty-cart" aria-label="Payment summary">
         <h2 class="payment-summary-title">Order Summary</h2>
@@ -22,7 +22,7 @@ export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const product = products.find(p => p.id === cartItem.productId);
     if (!product) return;
 
@@ -36,9 +36,8 @@ export function renderPaymentSummary() {
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
   const taxCents = totalBeforeTaxCents * 0.1;
   const totalCents = totalBeforeTaxCents + taxCents;
-  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const itemCount = cart.cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  // ✅ Build payment summary
   paymentSummaryContainer.innerHTML = `
     <div class="payment-summary" aria-label="Payment summary">
       <h2 class="payment-summary-title">Order Summary</h2>
@@ -81,37 +80,38 @@ export function renderPaymentSummary() {
   const statusMessage = document.querySelector(".order-status-message");
 
   placeOrderButton.addEventListener("click", async () => {
-    console.log("🟡 Place order button clicked");
-    console.log("🛒 Cart contents:", cart);
-
     try {
       const response = await fetch("https://supersimplebackend.dev/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cart }),
+        body: JSON.stringify({ cart: cart.cartItems }),
       });
-
-      console.log("🟢 Fetch sent:", response.status);
 
       if (!response.ok) {
         throw new Error(`Failed to place order (Status: ${response.status})`);
       }
 
       const order = await response.json();
-      console.log("✅ Order placed successfully:", order);
-
-      // ✅ Add order locally
       addOrder(order);
 
-      // ✅ Show success message on screen
       statusMessage.textContent = "✅ Order placed successfully!";
       statusMessage.style.color = "green";
+
+      // ✅ Clear cart
+      cart.cartItems = [];
+      cart.saveToStorage();
+
+      // ✅ Update navbar quantity
+      const cartQuantityEl = document.querySelector('.js-cart-quantity');
+      if (cartQuantityEl) cartQuantityEl.textContent = '0';
+
+      // ✅ Redirect
+      window.location.href = 'orders.html';
     } catch (error) {
       console.error("❌ Error placing order:", error);
       statusMessage.textContent = "❌ Failed to place order. Check console for details.";
       statusMessage.style.color = "red";
+      placeOrderButton.disabled = false;
     }
-
-    window.location.href = 'orders.html'
   });
 }

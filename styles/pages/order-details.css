@@ -1,0 +1,84 @@
+/* General body styling */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f4f6;
+  /* light gray */
+  padding: 1.5rem;
+}
+
+/* Container styling */
+.order-container {
+  max-width: 768px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading colors */
+h1,
+h3 {
+  color: #111827;
+  /* dark text */
+}
+
+/* Order confirmation box */
+.order-confirmation {
+  padding: 1rem;
+  background-color: #fefce8;
+  /* soft yellow */
+  border: 1px solid #fde68a;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.order-confirmation a {
+  color: #2563eb;
+  /* blue */
+  text-decoration: underline;
+}
+
+/* Container for all order items */
+.order-items {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1rem;
+}
+
+/* Individual order product styling */
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #d1d5db;
+}
+
+.order-product:last-child {
+  border-bottom: none;
+}
+
+.order-product img {
+  border-radius: 0.5rem;
+  object-fit: cover;
+  width: 80px;
+  height: 80px;
+}
+
+.order-product div p {
+  margin: 0.15rem 0;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 640px) {
+  .order-product {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-product img {
+    width: 100%;
+    height: auto;
+  }
+}

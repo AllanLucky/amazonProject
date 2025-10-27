@@ -1,79 +1,78 @@
+// cart.js
+export class Cart {
+  cartItems;
+  #localStorageKey;
+  onChangeCallback = null; // callback when cart changes
 
-export let cart = JSON.parse(localStorage.getItem('cart')) || [
-  {
-    productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-    quantity: 2,
-    deliveryOptionId: '1'
-  },
-  {
-    productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-    quantity: 1,
-    deliveryOptionId: '2'
-  }
-];
-
-// -------------------------
-// 2️⃣ Validate Cart Data
-// -------------------------
-if (!Array.isArray(cart) || cart.some(item => !item.productId)) {
-  cart = [];
-  saveToStorage();
-}
-
-// -------------------------
-// 3️⃣ Storage Management
-// -------------------------
-function saveToStorage() {
-  localStorage.setItem('cart', JSON.stringify(cart));
-}
-
-
-// ➕ Add product to cart
-export function addToCart(productId) {
-  const existingItem = cart.find(item => item.productId === productId);
-
-  if (existingItem) {
-    existingItem.quantity++;
-  } else {
-    cart.push({
-      productId,
-      quantity: 1,
-      deliveryOptionId: '1'
-    });
+  constructor(localStorageKey) {
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   }
 
-  saveToStorage();
-}
+  #loadFromStorage() {
+    this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [];
+  }
 
-// ➖ Remove product from cart
-export function removeFromCart(productId) {
-  cart = cart.filter(item => item.productId !== productId);
-  saveToStorage();
-}
+  saveToStorage() {
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
+    this.#triggerChange(); // ✅ call whenever cart changes
+  }
 
-// 🔄 Update delivery option
-export function updateDeliveryOption(productId, deliveryOptionId) {
-  const product = cart.find(item => item.productId === productId);
-  if (product) {
-    product.deliveryOptionId = deliveryOptionId;
-    saveToStorage();
+  // Register a callback function to be called whenever cart updates
+  onChange(callback) {
+    this.onChangeCallback = callback;
+  }
+
+  #triggerChange() {
+    if (typeof this.onChangeCallback === 'function') {
+      this.onChangeCallback(this.cartItems);
+    }
+  }
+
+  // -------------------------
+  // Add product to cart
+  // -------------------------
+  addToCart(productId) {
+    const item = this.cartItems.find(i => i.productId === productId);
+    if (item) item.quantity += 1;
+    else this.cartItems.push({ productId, quantity: 1, deliveryOptionId: '1' });
+    this.saveToStorage();
+
+    // ✅ Show message when product is added
+    const messageEl = document.createElement("div");
+    messageEl.textContent = "Product added to cart!";
+    messageEl.style.position = "fixed";
+    messageEl.style.top = "20px";
+    messageEl.style.right = "20px";
+    messageEl.style.backgroundColor = "#16a34a"; // green
+    messageEl.style.color = "white";
+    messageEl.style.padding = "10px 15px";
+    messageEl.style.borderRadius = "5px";
+    messageEl.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+    messageEl.style.zIndex = "9999";
+    document.body.appendChild(messageEl);
+
+    setTimeout(() => messageEl.remove(), 2000);
+  }
+
+  removeFromCart(productId) {
+    this.cartItems = this.cartItems.filter(i => i.productId !== productId);
+    this.saveToStorage();
+  }
+
+  updateDeliveryOption(productId, deliveryOptionId) {
+    const item = this.cartItems.find(i => i.productId === productId);
+    if (item) {
+      item.deliveryOptionId = deliveryOptionId;
+      this.saveToStorage();
+    }
+  }
+
+  clearCart() {
+    this.cartItems = [];
+    this.saveToStorage();
   }
 }
 
-// 🔢 Get total item count
-export function getCartItemCount() {
-  return cart.reduce((total, item) => total + item.quantity, 0);
-}
-
-
-
-
-export function loadCart(productDate) {
-  const xhr = new XMLHttpRequest();
-  xhr.addEventListener('load', () => {
-    console.log(xhr.response)
-    productDate();
-  });
-  xhr.open('GET', 'https://supersimplebackend.dev/cart');
-  xhr.send();
-}
+// Export a single instance
+export const cart = new Cart('cart-opp');
