@@ -21,8 +21,7 @@ async function loadPage() {
   }
 
   renderOrderSummary();
-  renderPaymentSummary()
-
+  renderPaymentSummary();
 }
 loadPage();
 /*
@@ -40,9 +39,6 @@ Promise.all([
 });
 
 */
-
-
-
 
 //   loadProducts(() => {
 //     resolve('Value1');

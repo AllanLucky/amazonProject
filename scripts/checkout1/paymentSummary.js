@@ -2,12 +2,13 @@ import { cart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { deliveryOptions } from "../../data/deliveryOptions.js";
 import { formatCurrency } from "../utils/money.js";
+import { addOrder } from "../../data/orders.js";
 
 export function renderPaymentSummary() {
   const paymentSummaryContainer = document.querySelector(".js-payment-summary");
   if (!paymentSummaryContainer) return;
 
-  // Clear summary if cart is empty
+  // ✅ If cart is empty
   if (cart.length === 0) {
     paymentSummaryContainer.innerHTML = `
       <div class="payment-summary empty-cart" aria-label="Payment summary">
@@ -33,11 +34,11 @@ export function renderPaymentSummary() {
   });
 
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
-  const taxCents = totalBeforeTaxCents * 0.1; // 10% tax
+  const taxCents = totalBeforeTaxCents * 0.1;
   const totalCents = totalBeforeTaxCents + taxCents;
-
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+  // ✅ Build payment summary
   paymentSummaryContainer.innerHTML = `
     <div class="payment-summary" aria-label="Payment summary">
       <h2 class="payment-summary-title">Order Summary</h2>
@@ -67,9 +68,50 @@ export function renderPaymentSummary() {
         <strong class="payment-summary-money">$${formatCurrency(totalCents)}</strong>
       </div>
 
-      <button type="button" class="place-order-button button-primary" aria-label="Place your order">
+      <button type="button" class="place-order-button button-primary js-place-order">
         Place your order
       </button>
+
+      <p class="order-status-message" style="margin-top:10px;"></p>
     </div>
   `;
+
+  // ✅ Attach button event
+  const placeOrderButton = document.querySelector(".js-place-order");
+  const statusMessage = document.querySelector(".order-status-message");
+
+  placeOrderButton.addEventListener("click", async () => {
+    console.log("🟡 Place order button clicked");
+    console.log("🛒 Cart contents:", cart);
+
+    try {
+      const response = await fetch("https://supersimplebackend.dev/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cart }),
+      });
+
+      console.log("🟢 Fetch sent:", response.status);
+
+      if (!response.ok) {
+        throw new Error(`Failed to place order (Status: ${response.status})`);
+      }
+
+      const order = await response.json();
+      console.log("✅ Order placed successfully:", order);
+
+      // ✅ Add order locally
+      addOrder(order);
+
+      // ✅ Show success message on screen
+      statusMessage.textContent = "✅ Order placed successfully!";
+      statusMessage.style.color = "green";
+    } catch (error) {
+      console.error("❌ Error placing order:", error);
+      statusMessage.textContent = "❌ Failed to place order. Check console for details.";
+      statusMessage.style.color = "red";
+    }
+
+    window.location.href = 'orders.html'
+  });
 }
